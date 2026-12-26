@@ -86,6 +86,17 @@ Weiter unten: die fünf **🔬 Experimente** (Gitter, Netz, Gradverteilung, Gege
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wann-kippt-die-ausbreitung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die **Gleichung für den Mittelwert** sagt, ab welcher Weitergabewahrscheinlichkeit sich eine Ansteckung ausbreitet. Sie nimmt an, dass jeder jeden gleich oft trifft. Hier läuft die Ansteckung nur zwischen Nachbarn, auf einem **Gitter** oder in einem **Netz**, und jeder Angesteckte hat bei jedem Nachbarn genau einen Versuch. Auf dem Gitter braucht es mehr, als die Gleichung sagt, weil der Weg zurück nichts bringt und sich Wege treffen. Wo die **Schwelle** liegt, hängt davon ab, was man einen Ausbruch nennt und wie groß das Gitter ist. In Netzen hängt der Beginn davon ab, wie ungleich die Kontakte verteilt sind. Alle Gitter und Netze sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wann-kippt-die-ausbreitung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Ansteckung hier", expanded=True):
     st.markdown(
         """
@@ -308,6 +319,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wann-kippt-die-ausbreitung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Netz (Gitter oder Graph) mit mittlerem Grad $\langle k\rangle$ und die Weitergabewahrscheinlichkeit $T$. Gesucht sind der Anteil der Angesteckten (Endgröße) und das $T$, ab dem eine Ausbreitung beginnt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $T$ | Wahrscheinlichkeit, dass ein Angesteckter einen Nachbarn ansteckt (einmal je Kante) |
+| $\langle k\rangle$, $\langle k^2\rangle$ | Mittel von Grad und Grad im Quadrat über alle Knoten |
+| $R_0$ | $\langle k\rangle\,T$: mittlere Zahl der Ansteckungen je Angesteckten im gut durchmischten Fall |
+| $r$ | Endgröße als Anteil der Knoten in der Gleichung für den Mittelwert |
+| $G_0, G_1$ | erzeugende Funktionen der Gradverteilung und des Grades am Ende einer Kante |
+| $\theta$, $N$ | Ausbruchsdefinition (Anteil von $N$) und Knotenzahl |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wann-kippt-die-ausbreitung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind ein Netz (Gitter oder Graph) mit mittlerem Grad $\langle k\rangle$ und die Weitergabewahrscheinlichkeit $T$. Gesucht sind der Anteil der Angesteckten
