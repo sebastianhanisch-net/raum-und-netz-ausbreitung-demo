@@ -251,7 +251,7 @@ def verdict_gradverteilung(k1: float, k2: float, formel_einsatz: float, gemessen
             else:
                 lage = ("später" if e > gleichung_einsatz else "früher") + " als die Gleichung"
             teile.append(f"{name}: ⟨k²⟩ {fmt(k2v, 1)}, Einsatz {fmt(e, 4)} ({lage})")
-        text += " Drei Verteilungen, keine Regel – " + "; ".join(teile) + "."
+        text += " Drei Verteilungen bei N = 10 000, keine Regel – " + "; ".join(teile) + "."
     return "info", text
 
 

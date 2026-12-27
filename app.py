@@ -308,7 +308,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Weitergabe einmal je Kante mit Wahrscheinlichkeit T (Münzmodell)** | Mit gemeinsamer exponentieller Dauer je Knoten (Markov-SIR, T = β/(β+γ)) ist die Endgröße im Ausbruch gleich, die **Ausbruchswahrscheinlichkeit nicht**: auf dem Baum mit Grad 4 und T = ½ 0,854 gegen 0,663 (gerechnet, Test `test_handbeispiele`). | Zeitverlauf: die Demo „Gut durchmischt: Gleichung gegen Agenten“ |
+| **Weitergabe einmal je Kante mit Wahrscheinlichkeit T (Münzmodell)** | Mit gemeinsamer exponentieller Dauer je Knoten (Markov-SIR, T = β/(β+γ)) ist auf zufälligen, lokal baumartigen Netzen (unendlich groß) die Endgröße im Ausbruch gleich (Literatur, hier nicht gemessen; für das Gitter nicht belegt), die **Ausbruchswahrscheinlichkeit nicht**: auf dem Baum mit Grad 4 und T = ½ 0,854 gegen 0,663 (gerechnet, Test `test_handbeispiele`). | Zeitverlauf: die Demo „Gut durchmischt: Gleichung gegen Agenten“ |
 | **Torus ohne Rand, Netze ohne Clusterung** | Mit Dreiecken (gemessen in der Paarnäherungs-Demo) gelten Perkolationsformel und Baumschwelle nicht mehr; für Gradkorrelationen und für einen Rand gibt es hier keine Messung. | die Demo „Dazwischen: die Paarnäherung“ |
 | **BA ist kein Konfigurationsmodell** | Die Formel nimmt Grade als unabhängig an; bei BA liegt der große Fehler in der **Schwelle** der Formel (T_het gegen Einsatz), die Kurve trifft bei Niveau 0,25 viel besser als am Einsatz. | – |
 | **Mittelgrad 8, N = 500 bis 10 000** | Nur ⟨k⟩ = 8 ist gemessen; bei N = 1000 liegen regulär und G(n,p) im Einsatz gemessen unter der Formel (s. Experiment 3). | – |
@@ -356,8 +356,9 @@ $T = 1/\langle k\rangle$. (Gemeint ist die Gleichung für den Mittelwert, nicht 
 
 **SIR mit einmaliger Weitergabe = Bond-Perkolation.** Jede Kante ist unabhängig mit Wahrscheinlichkeit $T$ offen; die Endgröße ist der Cluster des Anfangsknotens im Graphen der offenen Kanten.
 Die Erwartung über den Anfangsknoten ist exakt $\sum_c s_c^2/N^2$ über die Cluster $c$ (unbedingt) bzw. nur über Cluster mit $s_c \ge \theta N$ (bedingt, geteilt durch $P_\theta$).
+Auf dem unendlichen Quadratgitter mit 4 Nachbarn liegt die Schwelle der Bond-Perkolation genau bei $1/2$ (Satz von Kesten); die gemessenen Schwellen gelten für endliche Tori.
 
-**Perkolationsformel (Konfigurationsmodell, unendlich, baumartig; Newman 2002, Lesestufe G: vor Veröffentlichung am Original prüfen).**
+**Perkolationsformel (Konfigurationsmodell, unendlich, baumartig; Newman 2002).**
 $$v = 1 - T + T\,G_1(v), \qquad S = 1 - G_0(v), \qquad T_c = \frac{\langle k\rangle}{\langle k^2\rangle - \langle k\rangle} = \frac{1}{\kappa - 1},\quad \kappa = \frac{\langle k^2\rangle}{\langle k\rangle}.$$
 Die Schwelle $T_c$ ist genau dann $1/\langle k\rangle$, wenn $\langle k^2\rangle = \langle k\rangle^2 + \langle k\rangle$ gilt (die Varianz des Grades gleich dem Mittel; Poisson ist ein Beispiel, das Zwei-Grade-Netz mit $c = 8$ ein anderes). Bei Poisson-Graden ist die Formel mit $R_0 = \langle k\rangle T$ **gleich der Gleichung**
 (Formel gegen Formel, keine Messung). Nicht verwechseln mit $\langle k\rangle/\langle k^2\rangle$, der SIS-Schwelle einer anderen Aufgabe.
@@ -365,7 +366,7 @@ Die Schwelle $T_c$ ist genau dann $1/\langle k\rangle$, wenn $\langle k^2\rangle
 **Niveau.** $P_\theta(T)$ ist die Wahrscheinlichkeit einer Endgröße $\ge \theta N$. **Schwelle** = $T$ mit $P_\theta = 0{,}5$, **Einsatz** = $T$ mit $P_\theta = 0{,}05$; beide gelten nur mit Niveau, $\theta$, $L$ oder $N$,
 Nachbarschaft oder Netztyp, Zahl der Realisierungen und Raster (lineare Interpolation zwischen den T-Werten).
 
-**Literatur (Lesestufe G oder K: vor Veröffentlichung am Original prüfen).** Newman (2002): Spread of epidemic disease on networks; Molloy und Reed (1995): A critical point for random graphs with a given degree sequence.
+**Literatur.** Newman (2002): Spread of epidemic disease on networks, arXiv:cond-mat/0205009 (Abschnitte II und III gelesen); Duminil-Copin (2017): Sixty years of percolation, arXiv:1712.04651 (Satz von Kesten); Molloy und Reed (1995): A critical point for random graphs with a given degree sequence (nur zitiert, nicht gelesen).
         """
     )
 
@@ -376,7 +377,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Grenzen.** Schwellen und Einsatz sind nur mit Niveau, θ und Größe gemessen; L = 128 und 256 und die Netze mit N = 10 000 sind **eingefrorene Messungen** (Zufalls-Seeds und Zahl der
 Realisierungen in der README), live gerechnet wird nur, was der Kostenzähler (höchstens etwa 2 s lokal, Planungsgröße) erlaubt.
-Die Kreuzung eines Live-Laufs ist zwischen den 16 Werten von T linear interpoliert und schwankt mit dem Zufalls-Seed. Für den Torus mit Rand, für andere Mittelgrade als 8, für Netze mit Clusterung und für die Zeit gibt es keine Messung. Literaturwerte (Newman, Molloy und Reed) sind nur nach Kurzfassung oder Gedächtnis belegt.
+Die Kreuzung eines Live-Laufs ist zwischen den 16 Werten von T linear interpoliert und schwankt mit dem Zufalls-Seed. Für den Torus mit Rand, für andere Mittelgrade als 8, für Netze mit Clusterung und für die Zeit gibt es keine Messung. Molloy und Reed (1995) ist nur zitiert, nicht gelesen.
 
 **Bekannte Probleme und Unsicherheiten.** Der Kostenzähler schätzt die Rechenzeit aus einem Modell (0,6 ms je Clusterlauf plus 0,12 µs je Münze, auf einem belasteten Rechner gemessen); auf der Streamlit Cloud ist die Rechenzeit ungemessen
 (Annahme: 3- bis 5-mal so lang). Die 50-%-Schwelle liegt bei L = 256 mit 0,5010 (Standardfehler 0,0003) knapp über 0,5; was das bedeutet, wurde nicht untersucht.

@@ -1,7 +1,7 @@
 """Formeln: Gleichung für den Mittelwert, Perkolationsformel des Konfigurationsmodells, Schwellen aus den Gradmomenten.
 
 * Gleichung für den Mittelwert: r = 1 - exp(-R0 r) mit R0 = <k> T (jeder trifft jeden gleich oft); größte Lösung.
-* Perkolationsformel (Konfigurationsmodell, unendlich, baumartig; Newman 2002, Stufe G): v = 1 - T + T G1(v), S = 1 - G0(v), G0(x) = sum p_k x^k,
+* Perkolationsformel (Konfigurationsmodell, unendlich, baumartig; Newman 2002, arXiv cond-mat/0205009): v = 1 - T + T G1(v), S = 1 - G0(v), G0(x) = sum p_k x^k,
   G1(x) = sum k p_k x^(k-1) / <k>. Schwelle T_c = <k> / (<k²> - <k>) = 1 / (kappa - 1) mit kappa = <k²> / <k>.
 * Nicht verwechseln mit der SIS-Schwelle <k> / <k²>: für Poisson-Grade 1/(c + 1) gegen 1/c."""
 
